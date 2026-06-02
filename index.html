@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎈 День защиты детей!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Pacifico&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Comfortaa', cursive;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== CONFETTI CANVAS ===== */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* ===== FLOATING BALLOONS ===== */
+        .balloon {
+            position: fixed;
+            bottom: -150px;
+            width: 50px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: floatUp linear infinite;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: rgba(255,255,255,0.5);
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 10px solid inherit;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            25% { transform: translateY(-30vh) rotate(5deg); }
+            50% { transform: translateY(-60vh) rotate(-5deg); }
+            75% { transform: translateY(-90vh) rotate(3deg); }
+            100% { transform: translateY(-120vh) rotate(-3deg); opacity: 0; }
+        }
+
+        /* ===== STARS ===== */
+        .star {
+            position: fixed;
+            color: #fff;
+            font-size: 20px;
+            animation: twinkle 2s ease-in-out infinite;
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+        }
+
+        /* ===== MAIN CARD ===== */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px 35px;
+            max-width: 520px;
+            width: 90%;
+            box-shadow:
+                0 20px 60px rgba(0,0,0,0.15),
+                0 0 0 1px rgba(255,255,255,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            text-align: center;
+            animation: cardAppear 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            transform: scale(0) rotate(-5deg);
+            margin: 20px;
+        }
+
+        @keyframes cardAppear {
+            to { transform: scale(1) rotate(0deg); }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            border-radius: 33px;
+            z-index: -1;
+            animation: borderGlow 3s ease infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== HEADER ===== */
+        .header-emoji {
+            font-size: 60px;
+            animation: bounce 2s ease-in-out infinite;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .title {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24, #f0932b, #ff6b6b);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #888;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ===== USER IMAGE ===== */
+        .image-container {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 15px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid transparent;
+            background-image: linear-gradient(white, white),
+                              linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            animation: imageSpin 6s linear infinite;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        @keyframes imageSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: imageSpinReverse 6s linear infinite;
+        }
+
+        @keyframes imageSpinReverse {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(-180deg) scale(1.05); }
+            100% { transform: rotate(-360deg) scale(1); }
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #666;
+            font-size: 0.75rem;
+            animation: imageSpinReverse 6s linear infinite;
+        }
+
+        .image-placeholder span {
+            font-size: 50px;
+            margin-bottom: 5px;
+        }
+
+        /* ===== MESSAGE ===== */
+        .message {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.8;
+            margin: 20px 0;
+            padding: 0 10px;
+        }
+
+        .message .highlight {
+            color: #ff6b6b;
+            font-weight: 700;
+        }
+
+        /* ===== WISHES ===== */
+        .wishes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .wish-tag {
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wish-tag::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transition: all 0.5s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .wish-tag:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .wish-tag:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .wish-tag:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== BUTTONS ===== */
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0 10px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Comfortaa', cursive;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            box-shadow: 0 5px 20px rgba(238, 90, 36, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(238, 90, 36, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #4d96ff, #6bcb77);
+            color: white;
+            box-shadow: 0 5px 20px rgba(77, 150, 255, 0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(77, 150, 255, 0.5);
+        }
+
+        .btn-magic {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            box-shadow: 0 5px 20px rgba(240, 147, 251, 0.4);
+        }
+
+        .btn-magic:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(240, 147, 251, 0.5);
+        }
+
+        .btn:active {
+            transform: scale(0.95) !important;
+        }
+
+        /* ===== RIPPLE EFFECT ===== */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            animation: rippleAnim 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes rippleAnim {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* ===== POPUP MESSAGE ===== */
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            border-radius: 25px;
+            padding: 30px 40px;
+            text-align: center;
+            z-index: 2000;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .popup.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .popup .popup-emoji {
+            font-size: 60px;
+            display: block;
+            margin-bottom: 10px;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .popup .popup-text {
+            font-size: 1.2rem;
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .popup .close-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-family: 'Comfortaa', cursive;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .popup .close-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 1999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 15px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.7);
+            z-index: 10;
+            text-align: center;
+        }
+
+        .footer .heart {
+            color: #ff6b6b;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* ===== CLICK SPARKLE ===== */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 20px;
+            animation: sparkleAnim 1s ease-out forwards;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 0.8; }
+            100% { transform: scale(0) rotate(360deg) translateY(-80px); opacity: 0; }
+        }
+
+        /* ===== RAINBOW TEXT ===== */
+        .rainbow-text {
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #9b59b6, #ff6b6b);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 3s linear infinite;
+        }
+
+        @keyframes rainbow {
+            to { background-position: 200% center; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .card { padding: 30px 20px; }
+            .title { font-size: 1.5rem; }
+            .image-container { width: 160px; height: 160px; }
+            .btn { padding: 10px 20px; font-size: 0.8rem; }
+            .header-emoji { font-size: 45px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONFETTI CANVAS -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- FLOATING BALLOONS (generated by JS) -->
+
+    <!-- STARS (generated by JS) -->
+
+    <!-- MAIN CARD -->
+    <div class="card">
+        <span class="header-emoji">🎈</span>
+        <h1 class="title">День защиты детей!</h1>
+        <p class="subtitle rainbow-text">✨ 1 июня ✨</p>
+
+        <!-- IMAGE CONTAINER — замените src на свою картинку -->
+        <div class="image-container">
+            <!--
+                👇 ЗАМЕНИТЕ src НА ПУТЬ К ВАШЕЙ КАРТИНКЕ 👇
+                Например: <img src="my-photo.jpg" alt="Фото">
+            -->
+            <div class="image-placeholder">
+                <span>👧🏻👦🏻</span>
+                <div>Ваше фото</div>
+            </div>
+        </div>
+
+        <p class="message">
+            Пусть каждый ребёнок растёт в <span class="highlight">любви</span>,
+            <span class="highlight">тепле</span> и <span class="highlight">заботе</span>! 🌈<br>
+            Счастья, здоровья и ярких мечт! 🌟
+        </p>
+
+        <!-- WISH TAGS -->
+        <div class="wishes">
+            <button class="wish-tag" style="--c1:#ff6b6b;--c2:#ee5a24" onclick="showWish(this)">🌟 Счастья</button>
+            <button class="wish-tag" style="--c1:#6bcb77;--c2:#2d9c3c" onclick="showWish(this)">🌈 Здоровья</button>
+            <button class="wish-tag" style="--c1:#4d96ff;--c2:#2756b5" onclick="showWish(this)">📚 Учёбы</button>
+            <button class="wish-tag" style="--c1:#ffd93d;--c2:#f0932b" onclick="showWish(this)">🎨 Творчества</button>
+            <button class="wish-tag" style="--c1:#f093fb;--c2:#c44dff" onclick="showWish(this)">🦄 Волшебства</button>
+            <button class="wish-tag" style="--c1:#a8edea;--c2:#38ada9" onclick="showWish(this)">🌊 Приключений</button>
+        </div>
+
+        <!-- INTERACTIVE BUTTONS -->
+        <div class="buttons">
+            <button class="btn btn-primary" onclick="launchConfetti()">🎉 Конфетти!</button>
+            <button class="btn btn-secondary" onclick="showGreeting()">💌 Поздравить</button>
+            <button class="btn btn-magic" onclick="magicRain()">✨ Магия</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        Сделано с <span class="heart">❤️</span> для самых маленьких
+    </div>
+
+    <!-- POPUP -->
+    <div class="overlay" id="overlay" onclick="closePopup()"></div>
+    <div class="popup" id="popup">
+        <span class="popup-emoji" id="popup-emoji">🎉</span>
+        <div class="popup-text" id="popup-text">Поздравляю!</div>
+        <button class="close-btn" onclick="closePopup()">Ура! 🎈</button>
+    </div>
+
+    <script>
+        // ===========================
+        //  CONFETTI ENGINE
+        // ===========================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        const confettiColors = [
+            '#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff',
+            '#f093fb', '#f5576c', '#a8edea', '#fed6e3',
+            '#ff9a9e', '#fad0c4', '#ffecd2', '#fcb69f',
+            '#a18cd1', '#fbc2eb', '#8fd3f4', '#84fab0'
+        ];
+
+        let confettiPieces = [];
+        let confettiActive = true;
+
+        class Confetti {
+            constructor(x, y, burst = false) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || -20;
+                this.w = Math.random() * 12 + 5;
+                this.h = Math.random() * 8 + 3;
+                this.color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                this.speedY = burst ? (Math.random() - 0.5) * 15 : Math.random() * 3 + 1;
+                this.speedX = burst ? (Math.random() - 0.5) * 15 : (Math.random() - 0.5) * 2;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 10;
+                this.opacity = 1;
+                this.gravity = burst ? 0.3 : 0.05;
+                this.shape = Math.floor(Math.random() * 3); // 0: rect, 1: circle, 2: star
+                this.wobble = Math.random() * 10;
+                this.wobbleSpeed = Math.random() * 0.1 + 0.03;
+            }
+
+            update() {
+                this.speedY += this.gravity;
+                this.y += this.speedY;
+                this.wobble += this.wobbleSpeed;
+                this.x += this.speedX + Math.sin(this.wobble) * 0.5;
+                this.rotation += this.rotationSpeed;
+
+                if (!this.burst) {
+                    this.speedX *= 0.99;
+                }
+
+                if (this.y > canvas.height + 20) {
+                    this.opacity -= 0.02;
+                }
+
+                return this.opacity > 0;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+
+                if (this.shape === 0) {
+                    ctx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
+                } else if (this.shape === 1) {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.w / 3, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    this.drawStar(0, 0, 5, this.w / 3, this.w / 6);
+                }
+
+                ctx.restore();
+            }
+
+            drawStar(cx, cy, spikes, outerRadius, innerRadius) {
+                let rot = (Math.PI / 2) * 3;
+                const step = Math.PI / spikes;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - outerRadius);
+                for (let i = 0; i < spikes; i++) {
+                    ctx.lineTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
+                    rot += step;
+                    ctx.lineTo(cx + Math.cos(rot) * innerRadius, cy + Math.sin(rot) * innerRadius);
+                    rot += step;
+                }
+                ctx.lineTo(cx, cy - outerRadius);
+                ctx.closePath();
+                ctx.fill();
+            }
+        }
+
+        function addConfetti(count = 5) {
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push(new Confetti());
+            }
+        }
+
+        function burstConfetti(x, y, count = 50) {
+            for (let i = 0; i < count; i++) {
+                const c = new Confetti(x, y, true);
+                c.burst = true;
+                confettiPieces.push(c);
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiPieces = confettiPieces.filter(c => {
+                const alive = c.update();
+                if (alive) c.draw();
+                return alive;
+            });
+
+            // Add gentle continuous confetti
+            if (confettiActive && Math.random() < 0.08) {
+                addConfetti(1);
+            }
+
+            requestAnimationFrame(animateConfetti);
+        }
+
+        animateConfetti();
+
+        // ===========================
+        //  BUTTON: LAUNCH CONFETTI
+        // ===========================
+        function launchConfetti() {
+            // Burst from center
+            burstConfetti(canvas.width / 2, canvas.height / 2, 120);
+            // Add side bursts
+            setTimeout(() => burstConfetti(canvas.width * 0.3, canvas.height * 0.4, 60), 200);
+            setTimeout(() => burstConfetti(canvas.width * 0.7, canvas.height * 0.4, 60), 400);
+            playSound();
+        }
+
+        // ===========================
+        //  BUTTON: MAGIC RAIN
+        // ===========================
+        function magicRain() {
+            const emojis = ['⭐', '🌟', '💫', '✨', '🎀', '🌸', '🦋', '🌈', '🎈', '💖', '🧸', '🍭'];
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    createSparkle(
+                        Math.random() * window.innerWidth,
+                        -30,
+                        emojis[Math.floor(Math.random() * emojis.length)]
+                    );
+                }, i * 80);
+            }
+            launchConfetti();
+        }
+
+        function createSparkle(x, y, emoji) {
+            const el = document.createElement('div');
+            el.className = 'sparkle';
+            el.textContent = emoji;
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            el.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1200);
+
+            // Animate falling
+            let posY = y;
+            let posX = x;
+            let speed = Math.random() * 2 + 1;
+            let wobble = 0;
+
+            function fall() {
+                posY += speed;
+                wobble += 0.05;
+                posX += Math.sin(wobble) * 1.5;
+                el.style.top = posY + 'px';
+                el.style.left = posX + 'px';
+                el.style.opacity = Math.max(0, 1 - posY / window.innerHeight);
+
+                if (posY < window.innerHeight + 50) {
+                    requestAnimationFrame(fall);
+                }
+            }
+            requestAnimationFrame(fall);
+        }
+
+        // ===========================
+        //  BUTTON: SHOW GREETING
+        // ===========================
+        const greetings = [
+            { emoji: '🎉', text: 'С Днём защиты детей! 🌈' },
+            { emoji: '🌟', text: 'Дети — наше будущее! 💖' },
+            { emoji: '🦄', text: 'Пусть мечты сбываются! ✨' },
+            { emoji: '🎈', text: 'Счастья каждому ребёнку! 🎊' },
+            { emoji: '🌸', text: 'Растите счастливыми! 🌺' },
+            { emoji: '🧸', text: 'Больше радости и улыбок! 😊' },
+            { emoji: '🎨', text: 'Творите и мечтайте! 🌈' },
+            { emoji: '🍭', text: 'Сладкой жизни детям! 🍬' }
+        ];
+
+        function showGreeting() {
+            const g = greetings[Math.floor(Math.random() * greetings.length)];
+            document.getElementById('popup-emoji').textContent = g.emoji;
+            document.getElementById('popup-text').textContent = g.text;
+            document.getElementById('popup').classList.add('show');
+            document.getElementById('overlay').classList.add('show');
+            burstConfetti(window.innerWidth / 2, window.innerHeight / 2, 40);
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        // ===========================
+        //  WISH TAGS
+        // ===========================
+        function showWish(btn) {
+            const rect = btn.getBoundingClientRect();
+            burstConfetti(rect.left + rect.width / 2, rect.top, 25);
+            createSparkle(rect.left + rect.width / 2, rect.top, '💖');
+        }
+
+        // ===========================
+        //  RIPPLE EFFECT ON BUTTONS
+        // ===========================
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = e.clientX - rect.left - size / 2 + 'px';
+                ripple.style.top = e.clientY - rect.top - size / 2 + 'px';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // ===========================
+        //  CLICK SPARKLE ANYWHERE
+        // ===========================
+        const clickEmojis = ['⭐', '💖', '🌟', '✨', '🎈', '🦋', '🌸'];
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn') || e.target.closest('.wish-tag') || e.target.closest('.popup')) return;
+            const emoji = clickEmojis[Math.floor(Math.random() * clickEmojis.length)];
+            createSparkle(e.clientX, e.clientY, emoji);
+        });
+
+        // ===========================
+        //  FLOATING BALLOONS
+        // ===========================
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#f093fb', '#f5576c', '#a8edea', '#ff9a9e'];
+            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            balloon.style.width = (Math.random() * 20 + 35) + 'px';
+            balloon.style.height = (Math.random() * 20 + 50) + 'px';
+            balloon.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 13000);
+        }
+
+        setInterval(createBalloon, 2000);
+        for (let i = 0; i < 5; i++) setTimeout(createBalloon, i * 400);
+
+        // ===========================
+        //  TWINKLING STARS
+        // ===========================
+        function createStar() {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.textContent = ['✦', '✧', '⋆', '✵'][Math.floor(Math.random() * 4)];
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+            star.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            document.body.appendChild(star);
+        }
+
+        for (let i = 0; i < 20; i++) createStar();
+
+        // ===========================
+        //  SOUND (simple beep)
+        // ===========================
+        function playSound() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime + i * 0.15);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.15 + 0.3);
+                    osc.start(audioCtx.currentTime + i * 0.15);
+                    osc.stop(audioCtx.currentTime + i * 0.15 + 0.3);
+                });
+            } catch(e) {}
+        }
+
+        // ===========================
+        //  INITIAL CONFETTI BURST
+        // ===========================
+        setTimeout(() => {
+            burstConfetti(canvas.width / 2, canvas.height / 3, 80);
+        }, 1200);
+    </script>
+</body>
+</html>
